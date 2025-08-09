@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BMI Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      margin: 0;
+    }
+    .container {
+      max-width: 450px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: bold;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 48%;
+      padding: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    #calculateBtn {
+      background-color: #28a745;
+      color: white;
+    }
+    #resetBtn {
+      background-color: #dc3545;
+      color: white;
+      float: right;
+    }
+    #result {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .chart {
+      margin-top: 30px;
+      font-size: 14px;
+    }
+    .range {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 5px;
+    }
+    .range div {
+      padding: 10px;
+      flex: 1;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      border-radius: 5px;
+      margin: 2px;
+    }
+    .underweight { background-color: #17a2b8; }
+    .normal { background-color: #28a745; }
+    .overweight { background-color: #fd7e14; }
+    .obese { background-color: #dc3545; }
+
+    @media (max-width: 500px) {
+      button {
+        width: 100%;
+        margin-bottom: 10px;
+        float: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>BMI Calculator</h2>
+    
+    <label for="weight">Weight (kg):</label>
+    <input type="number" id="weight" placeholder="Enter your weight">
+
+    <label for="height">Height (cm):</label>
+    <input type="number" id="height" placeholder="Enter your height">
+    
+    <button id="calculateBtn">Calculate</button>
+    <button id="resetBtn">Reset</button>
+
+    <div id="result"></div>
+
+    <div class="chart">
+      <h3>BMI Categories</h3>
+      <div class="range">
+        <div class="underweight">Underweight<br>< 18.5</div>
+        <div class="normal">Normal<br>18.5–24.9</div>
+        <div class="overweight">Overweight<br>25–29.9</div>
+        <div class="obese">Obese<br>30+</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("calculateBtn").addEventListener("click", function () {
+      const weight = parseFloat(document.getElementById("weight").value);
+      const height = parseFloat(document.getElementById("height").value);
+      const result = document.getElementById("result");
+
+      if (!weight || !height || weight <= 0 || height <= 0) {
+        result.innerHTML = "⚠️ Please enter valid values!";
+        result.style.color = "#dc3545";
+        return;
+      }
+
+      const heightInMeters = height / 100;
+      const bmi = weight / (heightInMeters * heightInMeters);
+      const bmiRounded = bmi.toFixed(2);
+
+      let category = "";
+      let color = "";
+
+      if (bmi < 18.5) {
+        category = "Underweight";
+        color = "#17a2b8";
+      } else if (bmi < 24.9) {
+        category = "Normal";
+        color = "#28a745";
+      } else if (bmi < 29.9) {
+        category = "Overweight";
+        color = "#fd7e14";
+      } else {
+        category = "Obese";
+        color = "#dc3545";
+      }
+
+      result.innerHTML = `Your BMI is <strong>${bmiRounded}</strong> (${category})`;
+      result.style.color = color;
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", function () {
+      document.getElementById("weight").value = "";
+      document.getElementById("height").value = "";
+      document.getElementById("result").innerHTML = "";
+    });
+  </script>
+</body>
+</html>
